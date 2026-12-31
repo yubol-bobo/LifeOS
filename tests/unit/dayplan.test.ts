@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { addDays, dayKey } from '../../src/lib/date';
+import { addDays, dayKey, parseDay } from '../../src/lib/date';
 import { actions, defaultState, getState } from '../../src/store/store';
 import { linkProblems } from '../../src/store/tree';
 import { fromCells, toCells } from '../../src/sync/cells';
@@ -55,8 +55,9 @@ describe('top three', () => {
 });
 
 describe('ritual prompts', () => {
+  // an hour of today's *logical* day: before the day-start hour (4am) dayKey() is still yesterday
   const at = (h: number) => {
-    const d = new Date();
+    const d = parseDay(dayKey());
     d.setHours(h, 5, 0, 0);
     return d;
   };
